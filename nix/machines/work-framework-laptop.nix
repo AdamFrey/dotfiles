@@ -27,6 +27,8 @@
     127.0.0.1 www.tcgplayer.com
     127.0.0.1 edhrec.com
     127.0.0.1 www.edhrec.com
+    127.0.0.1 discord.com
+    127.0.0.1 www.discord.com
   '';
 
   environment.systemPackages = with pkgs; [
