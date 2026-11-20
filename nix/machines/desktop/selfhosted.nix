@@ -49,8 +49,34 @@ let
       :port          ${toString port.hashcards}
       :drill-session #ig/ref :afrey.hashcards-launcher/drill-session}}
   '';
+
+  # Long-running daemons only: a oneshot (postgresql-setup, miniflux-dbsetup)
+  # must not be restarted forever.
+  daemons = [
+    "postgresql"
+    "redis-immich"
+    "immich-server"
+    "immich-machine-learning"
+    "miniflux"
+    "linkwarden"
+    "linkwarden-worker"
+    "audiobookshelf"
+    "hashcards-launcher"
+    "sonarr"
+    "prowlarr"
+    "qbittorrent"
+    "podman-emby"
+  ];
 in
 {
+  # Keep every daemon up, whatever made it stop.
+  imports = [{
+    systemd.services = lib.genAttrs daemons (_: {
+      serviceConfig.Restart = lib.mkForce "always";
+      serviceConfig.RestartSec = lib.mkForce 10;
+    });
+  }];
+
   # One cluster. immich and miniflux attach to it rather than running their
   # own, and `CREATE DATABASE` stays available for whatever comes later.
   services.postgresql = {
@@ -111,9 +137,6 @@ in
     serviceConfig = {
       User = "adam";
       ExecStart = "${hashcardsLauncher}/bin/hashcards-launcher ${hashcardsLauncherConfig}";
-      Restart = "on-failure";
-      # The default 100 ms gives up after five quick failures.
-      RestartSec = 10;
     };
   };
 
