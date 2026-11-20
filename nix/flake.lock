@@ -460,11 +460,11 @@
     },
     "private-nix": {
       "locked": {
-        "lastModified": 1792070384,
-        "narHash": "sha256-+PXg15dTG4WUFJyUqFsWMx8W5Ti7HBtAhTHM385i0oc=",
+        "lastModified": 1795190791,
+        "narHash": "sha256-n/xt512QBuBqjwnhBhDcuiPuQUZT2mg8k1RuHhImH90=",
         "ref": "master",
-        "rev": "5f5a28c9a60c806fafea505bf937286ea05751c1",
-        "revCount": 14,
+        "rev": "a0dab20cf6d30ca783447c9fd21272c75d7eb600",
+        "revCount": 15,
         "type": "git",
         "url": "ssh://git@github.com/AdamFrey/private-nix.git"
       },
