@@ -34,6 +34,9 @@ let
     # This prefix also matches /reels.
     { host = "facebook.com"; path = "/reel"; }
     { host = "tmz.com"; }
+    { host = "nypost.com"; }
+    { host = "the-sun.com"; }
+    { host = "deviantart.com"; }
   ];
 
   # Work needs these URLs. Each path is the start of the path that the app
