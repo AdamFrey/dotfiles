@@ -149,13 +149,16 @@ in
       "yahoo.com"
       "nytimes.com"
       "hipstersofthecoast.com"
-      "fastmail.com"
       "app.slack.com/client/T03RZGPFR/C06MAR553"
       "facebook.com"
+      "manapool.com"
     ];
     prompts = [
       "Romans 5:17 For if, because of one man's trespass, death reigned through that one man, much more will those who receive the abundance of grace and the free gift of righteousness reign in life through the one man Jesus Christ."
       "2 Corinthians 10:17-18 Let the one who boasts, boast in the Lord. For it is not the one who commends himself who is approved, but the one whom the Lord commends."
+      "1 Corinthians 1:18 The message of the cross is foolishness to those who are perishing, but to us who are being saved it is the power of God."
+      "1 Corinthians 2:12 Now we have received not the spirit of the world, but the Spirit who is from God, that we might understand the things freely given us by God"
+      "1 Corinthians 3:19 For the wisdom of this age is foolishness with God. As it is written, “He catches the wise in their craftiness.”"
     ];
   };
 }
