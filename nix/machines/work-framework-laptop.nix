@@ -29,6 +29,9 @@
     127.0.0.1 www.edhrec.com
     127.0.0.1 discord.com
     127.0.0.1 www.discord.com
+    127.0.0.1 www.pitchfork.com
+    127.0.0.1 pitchfork.com
+    127.0.0.1 starcitygames.com
   '';
 
   environment.systemPackages = with pkgs; [
