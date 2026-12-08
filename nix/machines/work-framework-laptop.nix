@@ -56,6 +56,9 @@
 
   services.browsersEnabled = true;
 
+  # GNOME's file indexer.
+  services.gnome.localsearch.enable = false;
+
   services.rh-snapshot-btrfs = {
     enable = true;
     owner = "adam";
