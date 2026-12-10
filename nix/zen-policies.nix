@@ -61,10 +61,10 @@ in
       };
     };
 
-    # Configure uBlock Origin with custom cosmetic filters
+    # Configure uBlock Origin with custom cosmetic filters.
     "3rdparty".Extensions."uBlock0@raymondhill.net" = {
-      toAdd = {
-        userFilters = blocking.ublockUserFilters;
+      toOverwrite = {
+        filters = blocking.ublockUserFilters;
       };
     };
 
