@@ -18,6 +18,9 @@ in
 {
   imports = [ inputs.spicetify-nix.nixosModules.spicetify ];
 
+  # Keep Spotify's own colors
+  stylix.targets.spicetify.enable = false;
+
   programs.spicetify = {
     enable = true;
     spotifyPackage = pkgs-unstable.spotify;
