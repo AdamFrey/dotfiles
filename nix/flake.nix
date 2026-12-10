@@ -36,6 +36,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Spotify patched with Spicetify. spotify.nix uses it.
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     private-nix = {
       url = "git+ssh://git@github.com/AdamFrey/private-nix.git?ref=master";
     };
@@ -59,22 +65,12 @@
       llm-agents,
       claude-desktop,
       zen-browser,
+      spicetify-nix,
       private-nix,
       polyrepo
       }@inputs:
     let
       system = "x86_64-linux";
-
-      # Our own Spotify app's PKCE client id, consumed by overlays/ncspot.nix.
-      # Kept in the private-nix input rather than this public repo -- see that
-      # overlay for why. null falls back to ncspot's shared upstream app.
-      ncspotClientId =
-        let
-          clientIdFile = "${private-nix}/sources/ncspot/spotify-client-id";
-        in
-          if builtins.pathExists clientIdFile
-          then builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile clientIdFile)
-          else null;
 
       makeSystem = { extraModules, envVars }: nixpkgs.lib.nixosSystem {
         inherit system;
@@ -83,9 +79,6 @@
           pkgs-unstable = import nixpkgs-unstable {
             inherit system;
             config.allowUnfree = true;
-            overlays = [
-              (import ./overlays/ncspot.nix { spotifyClientId = ncspotClientId; })
-            ];
           };
           inherit inputs;
           inherit envVars;

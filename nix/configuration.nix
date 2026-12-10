@@ -59,6 +59,7 @@ in
       ./audio.nix
       ./clojure.nix
       ./tailscale.nix
+      ./spotify.nix
     ];
 
   # Bootloader.
@@ -294,7 +295,6 @@ in
     # zen-browser moved to browsers.nix
   ] ++ [
     pkgs-unstable.beads
-    pkgs-unstable.ncspot
   ]
   ;
 
