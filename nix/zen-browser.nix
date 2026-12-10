@@ -33,6 +33,16 @@
         # Allow locally built browser extensions to install.
         "xpinstall.signatures.required" = false;
       };
+
+      # Zen sets a dark color scheme in private windows. Stylix keeps the
+      # light backgrounds, so dark-scheme text, such as white, is unreadable.
+      # Keep the light scheme in private windows when Stylix is light.
+      userChrome = lib.mkIf (config.stylix.polarity == "light") ''
+        :root[privatebrowsingmode="temporary"],
+        :root[privatebrowsingmode="temporary"] :is(panel, menupopup, .zen-browser-generic-background, #urlbar, #tabbrowser-tabpanels browser[type="content"], #zen-toast-container) {
+          color-scheme: light !important;
+        }
+      '';
     };
 
     # Policies for browser configuration.
