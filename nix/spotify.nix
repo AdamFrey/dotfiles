@@ -21,6 +21,9 @@ in
   programs.spicetify = {
     enable = true;
     spotifyPackage = pkgs-unstable.spotify;
+    # Spicetify must support the Spotify version. The stable spicetify-cli is
+    # too old for unstable Spotify, so the extensions do not start.
+    spicetifyPackage = pkgs-unstable.spicetify-cli;
 
     # Spicetify loads the extensions in this order. hide-audiobooks.js comes
     # before hidePodcasts, because hidePodcasts reads the option when it starts.
