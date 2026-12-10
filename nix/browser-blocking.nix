@@ -37,6 +37,7 @@ let
     { host = "nypost.com"; }
     { host = "the-sun.com"; }
     { host = "deviantart.com"; }
+    { host = "fandom.com"; }
   ];
 
   # Work needs these URLs. Each path is the start of the path that the app

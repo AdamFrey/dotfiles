@@ -32,6 +32,9 @@
     127.0.0.1 www.pitchfork.com
     127.0.0.1 pitchfork.com
     127.0.0.1 starcitygames.com
+    127.0.0.1 gatherer.wizards.com
+    127.0.0.1 cardkingdom.com
+    127.0.0.1 fandom.com
   '';
 
   environment.systemPackages = with pkgs; [
