@@ -1,5 +1,7 @@
 { pkgs, pkgs-unstable, ... }:
 {
+  imports = [ ./framework-laptop-narthex.nix ];
+
   networking.hostName = "framework-laptop-nixos";
 
   powerManagement.powerDownCommands = ''
