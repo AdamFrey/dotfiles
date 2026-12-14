@@ -18,6 +18,22 @@
         "type": "github"
       }
     },
+    "ai-behaviors": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1777553312,
+        "narHash": "sha256-4kjMllFrNWMCQ9F6r9JSjyXmNCjnZbMTBx3q8JuFay8=",
+        "owner": "xificurC",
+        "repo": "ai-behaviors",
+        "rev": "6430890a7f791b4656376780c522f7e18769b860",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xificurC",
+        "repo": "ai-behaviors",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -477,6 +493,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "ai-behaviors": "ai-behaviors",
         "claude-desktop": "claude-desktop",
         "disko": "disko",
         "flake-utils": "flake-utils",

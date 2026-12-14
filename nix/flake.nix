@@ -50,6 +50,12 @@
       url = "git+ssh://git@github.com/AdamFrey/polyrepo.git?ref=main";
       flake = false;
     };
+
+    # Claude Code #hashtag behaviors; home.nix links its hook.
+    ai-behaviors = {
+      url = "github:xificurC/ai-behaviors";
+      flake = false;
+    };
   };
 
     # outputs is a function taking inputs, and destructuring
@@ -67,7 +73,8 @@
       zen-browser,
       spicetify-nix,
       private-nix,
-      polyrepo
+      polyrepo,
+      ai-behaviors
       }@inputs:
     let
       system = "x86_64-linux";

@@ -82,6 +82,8 @@
         source = ./sources/claude/dispatch.sh;
         executable = true;
       };
+      ".claude/hooks/global.d/UserPromptSubmit/inject-behaviors.sh".source =
+        "${inputs.ai-behaviors}/hooks/inject-behaviors.sh";
     } // lib.optionalAttrs (envVars ? KITTY_STARTUP_DIR) {
       ".config/kitty/startup.session".text = ''
         cd ${envVars.KITTY_STARTUP_DIR}
