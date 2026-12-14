@@ -6,7 +6,13 @@
 # change, push the polyrepo, then run `nix flake update polyrepo`.
 
 let
-  narthex = pkgs.callPackage "${inputs.polyrepo}/projects/narthex/package.nix" { };
+  # The same keyboard and scale as sources/niri.kdl.
+  narthex = pkgs.callPackage "${inputs.polyrepo}/projects/narthex/package.nix" {
+    xkbOptions = "ctrl:nocaps";
+    keyboardRepeatRate = 40;
+    keyboardRepeatDelay = 240;
+    outputScale = 2;
+  };
   hashcards = pkgs.callPackage ../packages/hashcards { };
 
   prosopikos = "/home/adam/nas/prosopikos";

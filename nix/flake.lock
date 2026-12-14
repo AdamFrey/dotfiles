@@ -460,11 +460,11 @@
     "polyrepo": {
       "flake": false,
       "locked": {
-        "lastModified": 1797222465,
-        "narHash": "sha256-5wAgCNg2DjSncmEWh110+nH6pvh1KcqC71urSKmJd1Y=",
+        "lastModified": 1797255705,
+        "narHash": "sha256-kHVRUV+vpAaIL8RuXEjCKy4vW+gQ4KpUC6Yj2uNcfE4=",
         "ref": "main",
-        "rev": "d3fe175f9d89de87919f378c5eb8872b01a9f367",
-        "revCount": 100,
+        "rev": "e41353f52bda8236999ba96694443a4678e868f5",
+        "revCount": 101,
         "type": "git",
         "url": "ssh://git@github.com/AdamFrey/polyrepo.git"
       },
