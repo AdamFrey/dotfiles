@@ -32,6 +32,14 @@
 # memory.low is deliberate: best-effort protection the kernel may breach under
 # genuine exhaustion. memory.min is hard, and hard protection on a machine with
 # no OOM history would introduce kills where today there is only stalling.
+#
+# session.slice is the exception and also carries memory.min. Measured
+# 2026-12-15 with the docker stack at its MemoryHigh: session.slice logged
+# 10,050 low events while using 86 MiB of its 512M floor, with 55 MiB of it
+# (20 MiB of niri) in swap, and the cursor stuttered on every swap-in. Its
+# working set is ~140 MiB, so a hard 512M reservation costs little.
+# memory.min is truncated to the parent's like memory.low, so every ancestor
+# carries the same 512M minimum.
 
 let
   # niri, pipewire, the xdg portals. Measured working set 139 MiB across RAM and
@@ -82,22 +90,30 @@ let
     overrideStrategy = "asDropin";
     sliceConfig.MemoryLow = mib floor;
   };
+
+  # The same, plus the hard minimum that only session.slice claims.
+  dropinSliceWithMin = floor: {
+    overrideStrategy = "asDropin";
+    sliceConfig.MemoryLow = mib floor;
+    sliceConfig.MemoryMin = mib sessionFloorMiB;
+  };
 in
 {
   # System-manager chain: user.slice -> user-<uid>.slice -> user@<uid>.service.
   systemd.slices = {
-    user = dropinSlice ancestorFloorMiB;
-    "user-${uid}" = dropinSlice ancestorFloorMiB;
+    user = dropinSliceWithMin ancestorFloorMiB;
+    "user-${uid}" = dropinSliceWithMin ancestorFloorMiB;
   };
 
   systemd.services."user@${uid}" = {
     overrideStrategy = "asDropin";
     serviceConfig.MemoryLow = mib ancestorFloorMiB;
+    serviceConfig.MemoryMin = mib sessionFloorMiB;
   };
 
   systemd.user.slices = {
     # Shipped by systemd.
-    session = dropinSlice sessionFloorMiB;
+    session = dropinSliceWithMin sessionFloorMiB;
     app = dropinSlice appFloorMiB;
 
     # Ours. Each is populated by a systemd-run --scope at launch:
