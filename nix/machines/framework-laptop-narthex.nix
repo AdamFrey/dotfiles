@@ -6,12 +6,13 @@
 # change, push the polyrepo, then run `nix flake update polyrepo`.
 
 let
-  # The same keyboard and scale as sources/niri.kdl.
+  # The same input and scale as sources/niri.kdl.
   narthex = pkgs.callPackage "${inputs.polyrepo}/projects/narthex/package.nix" {
     xkbOptions = "ctrl:nocaps";
     keyboardRepeatRate = 40;
     keyboardRepeatDelay = 240;
     outputScale = 2;
+    touchpadNaturalScroll = true;
   };
   hashcards = pkgs.callPackage ../packages/hashcards { };
 
@@ -26,7 +27,7 @@ let
                        :nas-dir       "${prosopikos}"}
       :hashcards      {:hashcards-bin  "${lib.getExe hashcards}"
                        :collection-dir "${prosopikos}/hashcards/decks"
-                       :review-minimum 40
+                       :passing-review-minimum 40
                        :launcher-url   "http://matte-black-cadillac:8082/"}
       :journal        {:logbook-dir  "${prosopikos}/personal-logbook"
                        :word-minimum 150}
