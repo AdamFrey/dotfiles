@@ -21,15 +21,15 @@
     "ai-behaviors": {
       "flake": false,
       "locked": {
-        "lastModified": 1777553312,
-        "narHash": "sha256-4kjMllFrNWMCQ9F6r9JSjyXmNCjnZbMTBx3q8JuFay8=",
-        "owner": "xificurC",
+        "lastModified": 1792090821,
+        "narHash": "sha256-PJTyM002FB11tXzTEHGwnfoL6ESev4O4r/KOC9dzWjw=",
+        "owner": "AdamFrey",
         "repo": "ai-behaviors",
-        "rev": "6430890a7f791b4656376780c522f7e18769b860",
+        "rev": "1bb90c6c77940f755eb89bf358afdd8fe732044a",
         "type": "github"
       },
       "original": {
-        "owner": "xificurC",
+        "owner": "AdamFrey",
         "repo": "ai-behaviors",
         "type": "github"
       }

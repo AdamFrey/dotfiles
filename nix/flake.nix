@@ -51,9 +51,9 @@
       flake = false;
     };
 
-    # Claude Code #hashtag behaviors; home.nix links its hook.
+    # Claude Code #hashtag behaviors. My fork adds #ste. home.nix links the hook.
     ai-behaviors = {
-      url = "github:xificurC/ai-behaviors";
+      url = "github:AdamFrey/ai-behaviors";
       flake = false;
     };
   };
