@@ -7,6 +7,7 @@
     ./selfhosted.nix
     ./samba.nix
     ./offsite-backup.nix
+    ./postgresql-upgrade.nix
   ];
 
   # Local LLM inference (ollama on the RX 580) lived here until 2026-10-17.
